@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>VENDO — Simple. Clean. Effortless.</title>
+<meta name="claude:search" content="VENDO is a men's fashion online store with hoodies, jackets, shirts, suits, trousers, sneakers and accessories priced in rupees. Shoppers filter, sort, quick-view items, pick colours and sizes and fill a bag. Cream and forest-green minimal look, like a modern menswear shop. Similar to an everyday clothing storefront.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1E7D3;--tile:#E4D5BA;--ink:#1B1B19;--green:#1F4D34;--red:#A33A32;--mut:#524C3E;--line:#CDBE9F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:.95;margin:0;letter-spacing:.01em}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:20px;height:72px}
+.logo{font:700 36px 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:var(--green);text-decoration:none}
+nav{display:flex;gap:6px;margin-left:24px;flex:1}
+nav button,.ic{background:none;border:0;border-radius:8px;padding:8px 12px;font-weight:500;transition:background .2s}
+nav button:hover,.ic:hover{background:var(--tile)}
+nav button[aria-current=true]{box-shadow:inset 0 -3px var(--green)}
+.icons{display:flex;gap:4px}.ic{position:relative;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
+.cnt{position:absolute;top:2px;right:0;background:var(--green);color:#fff;border-radius:99px;min-width:20px;height:20px;font-size:13px;display:grid;place-items:center}
+#menuBtn{display:none}
+#searchRow{display:none;border-top:1px solid var(--line);padding:10px 0}
+#searchRow.open{display:block}
+#searchRow input{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:#fff8}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding:48px 0 64px}
+.hero h1{font-size:clamp(64px,9vw,128px);text-transform:uppercase;color:var(--green)}
+.hero p{max-width:44ch;color:var(--mut);font-size:19px;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:10px;padding:14px 26px;font-weight:600;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{background:#163a27;transform:translateY(-2px)}
+.link{margin-left:20px;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.heroArt{background:var(--tile);border-radius:20px;box-shadow:0 24px 50px -24px rgba(40,30,10,.45)}
+.heroArt svg{width:100%;height:auto}
+#shop{padding-top:24px}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding:16px 0 24px}
+.filters label{display:grid;gap:4px;font-size:16px;color:var(--mut)}
+.filters select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff8;min-width:130px}
+.chk{display:flex!important;grid-auto-flow:column;align-items:center;gap:8px!important;padding-bottom:10px}
+.chk input{width:20px;height:20px;accent-color:var(--green)}
+#filtBtn{display:none}
+.ghost{background:none;border:1px solid var(--green);color:var(--green);border-radius:10px;padding:10px 16px;font-weight:600}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--mut)}
+.sec{padding:48px 0}
+.sec h2{font-size:clamp(40px,5vw,64px);color:var(--green)}
+.sec .sub{color:var(--mut);margin:8px 0 24px;max-width:56ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:8px}
+.art{position:relative;background:radial-gradient(circle at 30% 15%,#F2E8D2,#D6C5A3);border:0;border-radius:16px;padding:22px;transition:box-shadow .25s,transform .25s;width:100%}
+.art:hover{box-shadow:0 18px 30px -18px rgba(40,30,10,.5);transform:translateY(-3px)}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;border-radius:6px;padding:2px 10px}
+.tag.Bestseller{background:var(--green)}.tag.Limited{background:var(--red)}.tag.Sale{background:var(--red)}
+.card h3{font-size:26px}
+.price{font-weight:600}.price s{color:var(--mut);font-weight:400;margin-left:8px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--mut);padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--green)}
+.row{display:flex;gap:8px}
+.row select{flex:0 0 88px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:#fff8}
+.row .btn{flex:1;padding:10px 12px}
+.out{opacity:.55}
+.s-hood{background:var(--tile);margin:0 -24px;padding:48px 24px}
+.s-shoes{background:var(--green);color:var(--bg);margin:0 -24px;padding:56px 24px;border-radius:24px}
+.s-shoes h2,.s-shoes .sub,.s-shoes .price s{color:#E6D8BE}
+.s-shoes .grid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+.s-shoes .card{flex-direction:row;align-items:center;gap:20px;background:rgba(255,255,255,.07);border-radius:20px;padding:16px}
+.s-shoes .card>div{flex:1}
+.s-shoes .art{width:150px;flex:none;padding:10px}
+.s-shoes .btn{background:var(--bg);color:var(--green)}
+.s-shoes .row select{background:var(--bg);color:var(--ink)}
+.s-shoes .sw button{border-color:var(--green)}.s-shoes .sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg)}
+.look{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.look .heroArt svg{width:100%}
+.piece{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.piece svg{width:64px;height:64px;background:var(--tile);border-radius:10px;padding:6px}
+.piece div{flex:1}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:56px 0}
+.story p{color:var(--mut);max-width:52ch}
+.news{background:#2B2B29;color:#fff;border-top:6px solid #F5C518;padding:48px 0;text-align:center}.news :focus-visible,footer :focus-visible{outline-color:#F5C518}
+.news h2{font-size:48px;color:#F5C518}.news p{color:#EDEDE8}.news form{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.news input{padding:14px 16px;border-radius:10px;border:0;min-width:min(340px,100%);color:var(--ink)}
+.news .btn{background:#F5C518;color:#1B1B19}.news .btn:hover{background:#fff}
+footer{padding:48px 0 32px;background:#2B2B29;color:#D9D9D4;border-top:1px solid #4A4A46}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+footer h3{font-size:24px;color:#F5C518;margin-bottom:8px}footer a{display:block;color:#fff;padding:3px 0}footer a:hover{color:#F5C518}
+#shade{position:fixed;inset:0;background:rgba(20,20,15,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+#shade.on{opacity:1;pointer-events:auto}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;padding:20px;box-shadow:-20px 0 40px -20px rgba(0,0,0,.4);visibility:hidden}
+#cart.on{transform:none;visibility:visible}
+#cart header{position:static;display:flex;justify-content:space-between;align-items:center;border:0}
+#cart h2{font-size:36px}
+#items{flex:1;overflow:auto}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci svg{width:64px;height:64px;background:var(--tile);border-radius:10px;padding:6px;flex:none}
+.ci div{flex:1}.ci small{color:var(--mut);display:block}
+.q{display:flex;align-items:center;gap:6px}.q button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:none}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:0;width:min(860px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(20,20,15,.5)}
+.qv{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:28px;position:relative}
+.qv .art{cursor:default}.qv .art:hover{transform:none;box-shadow:none}
+.qv h2{font-size:44px;margin-bottom:8px}.qv .x{position:absolute;top:10px;right:10px}
+.sz{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.sz button{min-width:48px;height:44px;border:1px solid var(--mut);background:none;border-radius:10px}
+.sz button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:50;transition:transform .3s;display:flex;gap:16px;align-items:center}
+#toast.on{transform:translate(-50%,0)}#toast button{background:none;border:0;color:#BFE3CB;font-weight:600;text-decoration:underline}
+.empty{padding:48px 0;text-align:center}
+@media(max-width:900px){
+ .hero,.look,.story,.qv{grid-template-columns:1fr}
+ #menuBtn{display:grid}
+ nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;margin:0;padding:8px 24px 16px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}nav button{text-align:left;padding:14px 12px}
+ .bar{gap:4px}.logo{flex:1}
+ #filtBtn{display:inline-block}
+ .filters{display:none;background:var(--tile);border-radius:16px;padding:16px;margin-bottom:16px}.filters.open{display:grid;grid-template-columns:1fr 1fr}
+ .filters select{width:100%;min-width:0}
+ .s-shoes .grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){.wrap{padding:0 16px}.s-hood,.s-shoes{margin:0 -16px;padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr 1fr;gap:14px}.s-shoes .card{flex-direction:column;align-items:stretch}.s-shoes .art{width:100%}.s-shoes .grid{grid-template-columns:1fr}.row{flex-direction:column}.row select{flex:none}.filters.open{grid-template-columns:1fr}.card h3{font-size:22px}.art{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="fab" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feDiffuseLighting in="b" surfaceScale="4" diffuseConstant="1.25" lighting-color="#fff" result="l"><feDistantLight azimuth="235" elevation="55"/></feDiffuseLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="lc"/><feBlend in="SourceGraphic" in2="lc" mode="multiply" result="m"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .13 0" result="nn"/><feComposite in="nn" in2="SourceAlpha" operator="in" result="nc"/><feMerge><feMergeNode in="m"/><feMergeNode in="nc"/></feMerge></filter></defs></svg>
+<header><div class="wrap">
+ <div class="bar">
+  <a class="logo" href="#top" aria-label="VENDO home">VENDO</a>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="icons">
+   <button class="ic" id="sBtn" aria-label="Search" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+   <button class="ic" id="acct" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-7 8-7s7 2 8 7"/></svg></button>
+   <button class="ic" id="bagBtn" aria-label="Open shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
+   <button class="ic" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+ </div>
+ <div id="searchRow"><input id="q" type="search" placeholder="Search hoodies, sneakers, watches…" aria-label="Search products"></div>
+</div></header>
+
+<main id="top">
+<div class="wrap">
+ <section class="hero" aria-label="Featured outfit">
+  <div>
+   <h1>Simple. Clean. Effortless.</h1>
+   <p>Modern everyday menswear in soft fabrics and quiet colours. Pieces that layer well and last past the season.</p>
+   <a class="btn" href="#shop" data-go="new">Shop New Arrivals</a><a class="link" href="#look">Explore the Look</a>
+  </div>
+  <div class="heroArt" id="heroArt"></div>
+ </section>
+
+ <section id="shop" aria-label="Shop">
+  <h2 style="font-size:clamp(44px,6vw,80px);color:var(--green)" id="shopTitle">New Arrivals</h2>
+  <div class="meta"><span id="count"></span><button class="ghost" id="filtBtn" aria-expanded="false">Filters</button></div>
+  <div class="filters" id="filters">
+   <label>Category<select id="fCat"></select></label>
+   <label>Size<select id="fSize"></select></label>
+   <label>Colour<select id="fCol"></select></label>
+   <label>Price<select id="fPrice"><option value="">Any price</option><option value="0-2000">Under ₹2,000</option><option value="2000-4000">₹2,000 – ₹4,000</option><option value="4000-99999">Over ₹4,000</option></select></label>
+   <label class="chk"><input type="checkbox" id="fStock"> In stock only</label>
+   <label>Sort by<select id="fSort"><option value="new">Newest</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option><option value="best">Best Selling</option></select></label>
+  </div>
+  <div id="catalog"></div>
+ </section>
+
+ <section class="sec" id="look" aria-label="Shop the look">
+  <div class="look">
+   <div class="heroArt" id="lookArt"></div>
+   <div><h2>Shop the look</h2><p class="sub">A green overshirt over a cream tee, pleated chinos and clean court sneakers. Add the whole outfit or pick pieces.</p>
+    <div id="pieces"></div><p><button class="btn" id="addLook">Add full look to bag</button></p></div>
+  </div>
+ </section>
+
+ <section class="story" aria-label="Our story">
+  <h2 style="font-size:clamp(44px,6vw,80px);color:var(--green)">Clothes that make mornings easier.</h2>
+  <div><p>VENDO started with one idea: getting dressed shouldn't take effort. We design comfortable, versatile pieces in a small palette of greens, creams and blacks, so everything you own works together.</p><p>Heavier cottons, relaxed fits and details that hold up to daily wear. Fewer pieces, worn often.</p></div>
+ </section>
+</div>
+
+<section class="news"><div class="wrap"><h2>Get first access to new drops</h2><p>Join our list for early access and 10% off your first order.</p>
+ <form id="nl"><label for="em" style="position:absolute;left:-9999px">Email address</label><input id="em" type="email" required value="hg9329752@gmail.com" placeholder="you@email.com"><button class="btn" type="submit">Sign up</button></form></div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fcols">
+  <div><h3>VENDO</h3><p>Everyday menswear. Made to be worn on repeat.</p></div>
+  <div><h3>Help</h3><a href="#top">Delivery: free over ₹1,999, 3–5 days</a><a href="#top">Returns: 14-day easy returns</a><a href="#top">Size guide</a></div>
+  <div><h3>Contact</h3><a href="mailto:hello@vendo.example">hello@vendo.example</a><a href="tel:+910000000000">+91 00000 00000</a></div>
+  <div><h3>Follow</h3><a href="#top">Instagram</a><a href="#top">Pinterest</a><a href="#top">YouTube</a></div>
+ </div><p style="margin-top:32px">© 2026 VENDO. All rights reserved.</p>
+</div></footer>
+
+<div id="shade"></div>
+<aside id="cart" aria-label="Shopping bag"><header><h2>Your bag</h2><button class="ic" id="closeCart" aria-label="Close bag">✕</button></header>
+ <div id="items"></div><div id="total" style="padding:14px 0;font-weight:600;font-size:20px"></div>
+ <button class="btn" id="checkout">Checkout</button></aside>
+<dialog id="qv" aria-label="Product details"></dialog>
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tview">View bag</button></div>
+
+<script>
+const $=s=>document.querySelector(s),inr=n=>'₹'+n.toLocaleString('en-IN');
+const C={Black:'#242422',Red:'#A33A32',Cream:'#F4EAD5',Forest:'#1F4D34',Olive:'#5B6040',Khaki:'#C9B58E',Navy:'#26324A',Grey:'#8E8E88',White:'#FAF7F0',Blue:'#42658F',Brown:'#6B4A32',Tan:'#B58B5C'};
+const shade=(h,a)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,parseInt(h.substr(i,2),16)+a)).toString(16).padStart(2,'0')).join('');
+const ART={
+hoodie:(c,d,l)=>`<path d="M32 30 20 42 10 74l13 4 6-24v36h42V54l6 24 13-4-10-32-12-12Q50 42 32 30Z" fill="${c}"/><path d="M36 28Q50 8 64 28Q50 40 36 28Z" fill="${d}"/><path d="M36 66h28l-3 14H39Z" fill="${l}"/><path d="M46 40v14M54 40v14" stroke="${l}" stroke-width="2"/>`,
+jacket:(c,d,l)=>`<path d="M32 30 20 42 10 74l13 4 6-24v36h42V54l6 24 13-4-10-32-12-12Q50 42 32 30Z" fill="${c}"/><path d="M34 26 50 38 66 26 70 36 50 48 30 36Z" fill="${d}"/><path d="M50 48V90" stroke="${l}" stroke-width="2"/><rect x="33" y="60" width="13" height="13" fill="${d}"/><rect x="54" y="60" width="13" height="13" fill="${d}"/>`,
+tee:(c,d)=>`<path d="M34 24 14 38l8 16 8-6v40h40V48l8 6 8-16L66 24Q50 34 34 24Z" fill="${c}"/><path d="M38 24Q50 36 62 24" stroke="${d}" stroke-width="2.5" fill="none"/>`,
+shirt:(c,d,l)=>`<path d="M34 24 12 44l8 14 8-6v38h44V52l8 6 8-14L66 24Q50 34 34 24Z" fill="${c}"/><path d="M34 24 50 40 42 30ZM66 24 50 40 58 30Z" fill="${d}"/><path d="M50 40V92" stroke="${d}" stroke-width="1.5"/><circle cx="50" cy="52" r="1.5" fill="${l}"/><circle cx="50" cy="66" r="1.5" fill="${l}"/><circle cx="50" cy="80" r="1.5" fill="${l}"/>`,
+suit:(c,d,l)=>`<path d="M32 28 20 40 10 74l13 4 6-24v36h42V54l6 24 13-4-10-34-12-12Z" fill="${c}"/><path d="M44 28h12L50 64Z" fill="#FAF7F0"/><path d="M34 26h12l4 26-4 8ZM66 26H54l-4 26 4 8Z" fill="${d}"/><circle cx="50" cy="70" r="2" fill="${l}"/>`,
+pants:(c,d)=>`<path d="M32 10h36l6 82H56L50 36l-6 56H26Z" fill="${c}"/><rect x="32" y="10" width="36" height="6" fill="${d}"/><path d="M50 16v20" stroke="${d}"/>`,
+jogger:(c,d)=>`<path d="M32 10h36l8 78H56L50 36l-6 52H24Z" fill="${c}"/><rect x="32" y="10" width="36" height="7" fill="${d}"/><rect x="24" y="82" width="20" height="9" fill="${d}"/><rect x="56" y="82" width="20" height="9" fill="${d}"/>`,
+shoe:(c,d)=>`<path d="M8 64Q10 38 30 40l10 6 12-4 10 10Q90 54 93 66v6H8Z" fill="${c}"/><path d="M8 66H93v6H8Z" fill="#F7F2E6"/><rect x="6" y="70" width="88" height="9" rx="4" fill="#F7F2E6"/><path d="M34 46l9 6M42 42l9 6M50 40l8 7" stroke="#FAF7F0" stroke-width="2.5"/><path d="M8 64Q9 52 20 50v14Z" fill="${d}"/>`,
+watch:(c,d)=>`<rect x="40" y="2" width="20" height="96" rx="7" fill="${c}"/><circle cx="50" cy="50" r="21" fill="#1B1B19" stroke="#C8B27A" stroke-width="3"/><path d="M50 50V38M50 50l8 5" stroke="#F4EAD5" stroke-width="2"/>`,
+shades:(c,d)=>`<ellipse cx="29" cy="52" rx="21" ry="14" fill="${c}"/><ellipse cx="71" cy="52" rx="21" ry="14" fill="${c}"/><path d="M48 48Q50 44 52 48M8 46 3 38M92 46l5-8" stroke="${d}" stroke-width="3" fill="none"/><path d="M18 46q6-4 12-2" stroke="#fff6" stroke-width="2" fill="none"/>`,
+bag:(c,d,l)=>`<path d="M32 32Q50 0 68 32" stroke="${d}" stroke-width="5" fill="none"/><rect x="22" y="30" width="56" height="60" rx="9" fill="${c}"/><path d="M22 48H78" stroke="${l}" stroke-width="2"/><rect x="34" y="60" width="32" height="20" rx="4" fill="${d}"/>`,
+belt:(c,d)=>`<rect x="4" y="42" width="92" height="15" rx="3" fill="${c}"/><rect x="58" y="35" width="20" height="29" rx="3" fill="none" stroke="#C8B27A" stroke-width="4"/><g fill="${d}"><circle cx="16" cy="50" r="1.8"/><circle cx="26" cy="50" r="1.8"/><circle cx="36" cy="50" r="1.8"/></g>`};
+ART.shorts=(c,d)=>`<path d="M30 16h40l8 52H54l-4-28-4 28H22Z" fill="${c}"/><rect x="30" y="16" width="40" height="7" fill="${d}"/><path d="M42 23v12M58 23v12" stroke="#F4EAD5" stroke-width="1.6" stroke-linecap="round"/>`;
+const ST='stroke="rgba(0,0,0,.35)" stroke-dasharray="1.5 1.5" stroke-width=".6" fill="none"';
+const X={hoodie:d=>`<rect x="29" y="84" width="42" height="6" fill="${d}" opacity=".6"/><path d="M10 74l13 4M90 74l-13 4" stroke="${d}" stroke-width="5" opacity=".6"/><path d="M33 31 24 43M67 31l9 12" ${ST}/>`,jacket:d=>`<path d="M10 74l13 4M90 74l-13 4" stroke="${d}" stroke-width="5" opacity=".6"/><rect x="29" y="86" width="42" height="4" fill="${d}" opacity=".6"/><circle cx="39" cy="63" r="1.6" fill="#E3D6B2"/><circle cx="61" cy="63" r="1.6" fill="#E3D6B2"/>`,tee:()=>`<path d="M22 54l8-6M78 54l-8-6M30 86h40" ${ST}/>`,shirt:()=>`<rect x="58" y="58" width="9" height="10" ${ST}/>`,pants:()=>`<path d="M44 36 40 90M56 36l4 54" stroke="rgba(0,0,0,.25)" stroke-width=".8"/><circle cx="50" cy="13" r="1.6" fill="#E3D6B2"/>`,jogger:()=>`<circle cx="50" cy="13" r="1.6" fill="#E3D6B2"/><path d="M46 17v10M54 17v10" stroke="#F4EAD5" stroke-width="1.4" stroke-linecap="round"/>`,shorts:()=>`<path d="M24 62h22M54 62h22" ${ST}/>`,shoe:()=>`<path d="M62 52Q80 54 90 64" stroke="rgba(0,0,0,.3)" fill="none" stroke-width=".8"/>`};
+const inner=(t,col)=>{const c=C[col],d=shade(c,-30),l=shade(c,25);return `<g filter="url(#fab)">${ART[t](c,d,l)}</g>${X[t]?X[t](d):''}`};
+const svg=(t,col,lbl)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${lbl||''}"><ellipse cx="50" cy="95" rx="34" ry="3" fill="rgba(0,0,0,.14)"/><g stroke="rgba(0,0,0,.2)" stroke-width=".8" stroke-linejoin="round">${inner(t,col)}</g></svg>`;
+const put=(t,col,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w}" viewBox="0 0 100 100" overflow="visible"><g stroke="rgba(0,0,0,.2)" stroke-width=".6" stroke-linejoin="round" style="filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))">${inner(t,col)}</g></svg>`;
+$('#heroArt').innerHTML=`<svg viewBox="0 0 440 460" role="img" aria-label="Flat lay of a green overshirt, cream tee, khaki trousers, sneakers, bag, sunglasses and watch">${put('tee','Cream',90,0,220)}${put('jacket','Forest',20,30,280)}${put('pants','Khaki',290,50,150)}${put('shoe','Forest',150,290,170)}${put('bag','Olive',10,290,120)}${put('shades','Black',320,250,100)}${put('watch','Black',360,0,70)}</svg>`;
+
+const SZ={Bottoms:['28','30','32','34','36'],Shoes:['7','8','9','10','11'],Accessories:['One size']},LET=['S','M','L','XL','XXL'];
+const DESC={shorts:'Lightweight drawstring shorts with deep pockets for warm days.',hoodie:'Brushed-fleece cotton with a relaxed, roomy fit.',jacket:'Structured yet soft layer for cooler evenings.',tee:'Heavy cotton jersey that keeps its shape wash after wash.',shirt:'Breathable, easy to dress up or leave untucked.',suit:'Soft tailoring with a relaxed drape for smart-casual days.',pants:'Clean, tapered line with a comfortable stretch waist.',jogger:'Soft joggers with elastic cuffs for easy movement.',shoe:'Cushioned footbed and a clean silhouette for all-day wear.',watch:'Slim field watch with a scratch-resistant glass face.',shades:'UV400 lenses in a lightweight everyday frame.',bag:'Compact, zip-secured bag that fits phone, wallet and keys.',belt:'Full-grain leather with a brushed metal buckle.'};
+const raw=`Everyday Heavy Hoodie|Hoodies|hoodie|2499|Black,Red,Cream,Forest|New|1|60|0
+Zip Fleece Hoodie|Hoodies|hoodie|2799|Forest,Black,Cream|Bestseller|1|95|0
+Crew Sweatshirt|Hoodies|hoodie|1999|Cream,Red,Black|Sale|1|70|2499
+Washed Oversized Hoodie|Hoodies|hoodie|2999|Black,Red|Limited Drop|1|30|0
+Utility Overshirt Jacket|Jackets|jacket|3999|Forest,Olive,Khaki|New|1|80|0
+Coach Jacket|Jackets|jacket|3499|Black,Navy|Bestseller|1|88|0
+Wool-Blend Overshirt|Jackets|jacket|4299|Brown,Grey|Limited Drop|0|25|0
+Classic Bomber|Jackets|jacket|4599|Olive,Black|Sale|1|52|5499
+Heavyweight Tee|Tees & Shirts|tee|999|Cream,Black,White,Forest|Bestseller|1|140|0
+Boxy Pocket Tee|Tees & Shirts|tee|1199|Red,Cream,Black|New|1|66|0
+Linen Shirt|Tees & Shirts|shirt|1899|White,Khaki,Forest|New|1|58|0
+Oxford Shirt|Tees & Shirts|shirt|1999|Blue,White|Sale|1|77|2399
+Linen Two-Piece Suit|Suits|suit|8999|Khaki,Navy|Limited Drop|1|20|0
+Smart Blazer|Suits|suit|5999|Black,Grey|Bestseller|1|44|0
+Relaxed Suit Set|Suits|suit|9499|Forest,Black|New|0|18|0
+Pleated Chinos|Bottoms|pants|2199|Khaki,Black,Olive|Bestseller|1|102|0
+Straight Jeans|Bottoms|pants|2499|Blue,Black|Bestseller|1|120|0
+Tapered Joggers|Bottoms|jogger|1599|Black,Grey,Forest|New|1|85|0
+Wide-Leg Trousers|Bottoms|pants|2699|Cream,Navy|Sale|1|40|3199
+Court Sneaker|Shoes|shoe|4499|Forest,White,Black|Bestseller|1|110|0
+Leather Derby|Shoes|shoe|5999|Brown,Black|Limited Drop|1|28|0
+Suede Loafer|Shoes|shoe|4999|Tan,Brown|New|1|35|0
+Chunky Runner|Shoes|shoe|3999|Cream,Red|Sale|0|62|4799
+Field Watch|Accessories|watch|3499|Black,Brown|Bestseller|1|75|0
+Aviator Shades|Accessories|shades|1499|Black,Tan|New|1|90|0
+Compact Crossbody|Accessories|bag|1799|Olive,Black|New|1|64|0
+Leather Belt|Accessories|belt|1299|Brown,Black|Sale|1|50|1599
+Slim Card Purse|Accessories|bag|999|Tan,Black|Limited Drop|1|22|0
+Linen Drawstring Shorts|Bottoms|shorts|1299|Cream,Khaki,Forest|New|1|58|0
+Utility Cargo Shorts|Bottoms|shorts|1699|Olive,Black,Khaki|Limited Drop|1|36|0`;
+const P=raw.split('\n').map((r,i)=>{const[n,cat,t,pr,cs,lb,st,sa,was]=r.split('|');return{id:i,n,cat,t,pr:+pr,cs:cs.split(','),lb,st:+st,sa:+sa,was:+was,sz:SZ[cat]||LET}});
+const CATS=['Hoodies','Jackets','Tees & Shirts','Suits','Bottoms','Shoes','Accessories'];
+const BLURB={Hoodies:'Black, red, cream and forest green. Soft, heavy and made for layering.',Jackets:'Overshirts and jackets that finish an outfit in one step.',Suits:'Smart-casual looks with a soft, lived-in drape.','Tees & Shirts':'The base layer. Simple cuts in quiet colours.',Bottoms:'Jeans, trousers and joggers with a clean line.',Shoes:'Sneakers and smart shoes, built for walking.',Accessories:'Watches, shades, bags and belts to finish the look.'};
+const NAV=[['all','All'],['new','New Arrivals'],['clothing','Clothing'],['Shoes','Shoes'],['Accessories','Accessories'],['sale','Sale']];
+const f={nav:'new',cat:'',q:'',size:'',col:'',price:'',stock:false,sort:'new'};
+const sel={};let bag=[],qvP=null,qvC='',qvS='';
+const lab=p=>p.was?'Sale':p.lb==='Limited Drop'?'Limited':p.lb;
+const curC=p=>sel[p.id]||p.cs[0];
+
+$('#nav').innerHTML=NAV.map(([k,l])=>`<button data-nav="${k}">${l}</button>`).join('');
+$('#fCat').innerHTML='<option value="">All categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+$('#fSize').innerHTML='<option value="">Any size</option>'+[...LET,'28','30','32','34','36','7','8','9','10','11'].map(s=>`<option>${s}</option>`).join('');
+$('#fCol').innerHTML='<option value="">Any colour</option>'+Object.keys(C).map(c=>`<option>${c}</option>`).join('');
+
+function list(){
+ let r=P.filter(p=>{
+  if(f.nav==='new'&&p.lb!=='New')return false;
+  if(f.nav==='clothing'&&['Shoes','Accessories'].includes(p.cat))return false;
+  if(['Shoes','Accessories'].includes(f.nav)&&p.cat!==f.nav)return false;
+  if(f.nav==='sale'&&!p.was)return false;
+  if(f.cat&&p.cat!==f.cat)return false;
+  if(f.q&&!(p.n+' '+p.cat+' '+p.t+' '+p.cs.join(' ')).toLowerCase().includes(f.q.toLowerCase()))return false;
+  if(f.size&&!p.sz.includes(f.size))return false;
+  if(f.col&&!p.cs.includes(f.col))return false;
+  if(f.price){const[a,b]=f.price.split('-').map(Number);if(p.pr<a||p.pr>=b)return false}
+  if(f.stock&&!p.st)return false;return true});
+ const s={new:(a,b)=>b.id-a.id,lo:(a,b)=>a.pr-b.pr,hi:(a,b)=>b.pr-a.pr,best:(a,b)=>b.sa-a.sa}[f.sort];
+ return r.sort(s)}
+function card(p){const c=curC(p);return `<article class="card ${p.st?'':'out'}"><button class="art" data-qv="${p.id}" aria-label="Quick view ${p.n}">${p.lb||p.was?`<span class="tag ${lab(p)}">${p.was?'Sale':p.lb}</span>`:''}${svg(p.t,c,p.n+' in '+c)}</button>
+ <div><h3>${p.n}</h3><div class="price">${inr(p.pr)}${p.was?`<s>${inr(p.was)}</s>`:''}</div><div style="font-size:16px;color:inherit;opacity:.8">${p.st?c+' · '+(p.sz.length>1?p.sz[0]+'–'+p.sz.at(-1):'One size'):'Out of stock'}</div></div>
+ <div class="sw" role="group" aria-label="Colour">${p.cs.map(k=>`<button data-sw="${p.id}|${k}" style="background:${C[k]}" aria-label="${k}" aria-pressed="${k===c}"></button>`).join('')}</div>
+ <div class="row"><select aria-label="Size for ${p.n}" id="sz${p.id}">${p.sz.map(s=>`<option>${s}</option>`).join('')}</select><button class="btn" data-add="${p.id}" ${p.st?'':'disabled'}>${p.st?'Add to Bag':'Sold out'}</button></div></article>`}
+function render(){
+ const r=list(),by=c=>r.filter(p=>p.cat===c);
+ const t=f.nav==='all'?'All products':NAV.find(n=>n[0]===f.nav)[1];$('#shopTitle').textContent=f.q?`Results for “${f.q}”`:t;
+ $('#count').textContent=r.length+(r.length===1?' item':' items');
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.nav===f.nav));
+ if(!r.length){$('#catalog').innerHTML='<div class="empty"><h2>No matches</h2><p>Try removing a filter or searching a different word.</p><button class="btn" data-reset>Clear filters</button></div>';return}
+ $('#catalog').innerHTML=CATS.map(c=>{const a=by(c);if(!a.length)return'';
+  return `<section class="sec ${c==='Hoodies'?'s-hood':c==='Shoes'?'s-shoes':''}"><h2>${c==='Hoodies'?'Hoodies & Sweatshirts':c}</h2><p class="sub">${BLURB[c]}</p><div class="grid">${a.map(card).join('')}</div></section>`}).join('')}
+function go(){render()}
+
+function qv(id){const p=P[id];qvP=p;qvC=curC(p);qvS=p.sz[0];drawQV();$('#qv').showModal()}
+function drawQV(){const p=qvP;$('#qv').innerHTML=`<div class="qv"><button class="ic x" data-close aria-label="Close">✕</button><div class="art">${svg(p.t,qvC,p.n+' in '+qvC)}</div><div><h2>${p.n}</h2><div class="price" style="font-size:20px">${inr(p.pr)}${p.was?`<s>${inr(p.was)}</s>`:''}</div><p>${DESC[p.t]}</p>
+ <strong>Colour: ${qvC}</strong><div class="sw" style="margin:8px 0 18px">${p.cs.map(k=>`<button data-qc="${k}" style="background:${C[k]}" aria-label="${k}" aria-pressed="${k===qvC}"></button>`).join('')}</div>
+ <strong>Size: ${qvS}</strong><div class="sz">${p.sz.map(s=>`<button data-qs="${s}" aria-pressed="${s===qvS}">${s}</button>`).join('')}</div>
+ <button class="btn" data-qadd ${p.st?'':'disabled'}>${p.st?'Add to Bag':'Sold out'}</button></div></div>`}
+
+function add(id,col,size,silent){const k=id+col+size,e=bag.find(b=>b.k===k);e?e.q++:bag.push({k,id,col,size,q:1});upd();if(!silent)toast(P[id].n+' added to your bag')}
+function upd(){const n=bag.reduce((a,b)=>a+b.q,0);$('#cnt').textContent=n;
+ $('#items').innerHTML=bag.length?bag.map(b=>{const p=P[b.id];return `<div class="ci">${svg(p.t,b.col,p.n)}<div><strong>${p.n}</strong><small>${b.col} · ${b.size}</small>${inr(p.pr*b.q)}</div><div class="q"><button data-q="${b.k}|-1" aria-label="Fewer">−</button><span>${b.q}</span><button data-q="${b.k}|1" aria-label="More">+</button></div></div>`}).join(''):'<p>Your bag is empty. Add something you like.</p>';
+ $('#total').textContent=bag.length?'Total: '+inr(bag.reduce((a,b)=>a+P[b.id].pr*b.q,0)):''}
+let tt;function toast(m){$('#tmsg').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),3500)}
+function cart(o){$('#cart').classList.toggle('on',o);$('#shade').classList.toggle('on',o);if(o)$('#closeCart').focus()}
+
+// Shop the look
+const LOOK=[[4,'Forest'],[8,'Cream'],[15,'Khaki'],[19,'Forest'],[24,'Olive']];
+$('#lookArt').innerHTML=`<svg viewBox="0 0 440 460" role="img" aria-label="Complete outfit flat lay">${put('tee','Cream',90,0,220)}${put('jacket','Forest',20,30,280)}${put('pants','Khaki',290,50,150)}${put('shoe','Forest',150,290,170)}${put('bag','Olive',10,290,120)}</svg>`;
+$('#pieces').innerHTML=LOOK.map(([i,c])=>{const p=P[i];return `<div class="piece">${svg(p.t,c,p.n)}<div><strong>${p.n}</strong><br>${c} · ${inr(p.pr)}</div><button class="ghost" data-lk="${i}|${c}">Add</button></div>`}).join('');
+
+// Events
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+ if(d.nav){f.nav=d.nav;f.cat='';$('#fCat').value='';$('#nav').classList.remove('open');$('#menuBtn').setAttribute('aria-expanded',false);go();$('#shop').scrollIntoView()}
+ else if(d.go){f.nav='new';go()}
+ else if(d.qv)qv(+d.qv);
+ else if(d.sw){const[i,c]=d.sw.split('|');sel[i]=c;const y=scrollY;go();scrollTo(0,y)}
+ else if(d.add){const p=P[d.add];add(p.id,curC(p),$('#sz'+p.id).value)}
+ else if(d.qc){qvC=d.qc;drawQV()}else if(d.qs){qvS=d.qs;drawQV()}
+ else if(d.qadd){add(qvP.id,qvC,qvS);$('#qv').close()}
+ else if('close' in d)$('#qv').close();
+ else if(d.q){const[k,n]=d.q.split('|'),b=bag.find(x=>x.k===k);b.q+=+n;if(b.q<1)bag=bag.filter(x=>x!==b);upd()}
+ else if(d.lk){const[i,c]=d.lk.split('|');add(+i,c,P[i].sz[1]||P[i].sz[0])}
+ else if('reset' in d){Object.assign(f,{cat:'',q:'',size:'',col:'',price:'',stock:false});['fCat','fSize','fCol','fPrice'].forEach(i=>$('#'+i).value='');$('#fStock').checked=false;$('#q').value='';go()}
+ else if(t.id==='addLook'){LOOK.forEach(([i,c])=>add(i,c,P[i].sz[1]||P[i].sz[0],true));upd();toast('Full look added to your bag');}
+ else if(t.id==='bagBtn'||t.id==='tview')cart(true);
+ else if(t.id==='closeCart')cart(false);
+ else if(t.id==='sBtn'){const o=$('#searchRow').classList.toggle('open');t.setAttribute('aria-expanded',o);if(o)$('#q').focus()}
+ else if(t.id==='menuBtn'){const o=$('#nav').classList.toggle('open');t.setAttribute('aria-expanded',o)}
+ else if(t.id==='filtBtn'){const o=$('#filters').classList.toggle('open');t.setAttribute('aria-expanded',o)}
+ else if(t.id==='acct')toast('Sign-in is coming soon');
+ else if(t.id==='checkout')toast(bag.length?'Checkout is a demo here. Thanks for browsing!':'Add something to your bag first');
+ else if(t.getAttribute('href')==='#look'){}
+});
+$('#shade').onclick=()=>cart(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cart(false)});
+$('#qv').addEventListener('click',e=>{if(e.target.id==='qv')e.target.close()});
+$('#q').addEventListener('input',e=>{f.q=e.target.value.trim();if(f.q&&f.nav==='new')f.nav='all';go()});
+[['fCat','cat'],['fSize','size'],['fCol','col'],['fPrice','price'],['fSort','sort']].forEach(([i,k])=>$('#'+i).onchange=e=>{f[k]=e.target.value;if(k==='cat'&&f.cat)f.nav='all';go()});
+$('#fStock').onchange=e=>{f.stock=e.target.checked;go()};
+$('#nl').onsubmit=e=>{e.preventDefault();toast('You’re on the list. Welcome to VENDO.');e.target.reset()};
+render();upd();
+</script>
+</body></html>
